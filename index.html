@@ -203,6 +203,8 @@
         pic.alt = "+" + lv + " " + BRAG.name;
         if (BRAG.skin) pic.classList.add("skin");
         const art = document.getElementById("art");
+        /* 각도는 무기마다 다르다(방패 30° — 앱의 `WeaponRow.tilt`). 옛 빌드 값엔 없어서 45가 기본이다. */
+        art.style.transform = "rotate(" + (BRAG.tilt || 45) + "deg)";
         if (broken) {
           art.classList.add("broken");
           pic.classList.add("top");

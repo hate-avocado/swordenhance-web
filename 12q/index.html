@@ -162,7 +162,7 @@
     <script>
       /* 이 페이지가 어느 검인지. **빌드가 폴더마다 박아 넣는다**(`s15` · `a19b` …) —
          주소 쿼리로 받지 않는 이유는 말풍선 미리보기 때문이다(쿼리로는 og 태그가 안 바뀐다). */
-      const BRAG = {"slug":"12q","lv":25,"name":"신들을 꿴 창","broken":false,"o":"을","i":"이","p":0.35,"sell":380000000,"glow":"#FFF0A0","src":"../spears/spear-25.png","skin":true,"noun":"창"};
+      const BRAG = {"slug":"12q","lv":25,"name":"신들을 꿴 창","broken":false,"o":"을","i":"이","p":0.35,"sell":380000000,"glow":"#FFF0A0","src":"../spears/spear-25.png","skin":true,"noun":"창","tilt":45};
 
       /** base64url → 글자. 깨져 있으면 빈 글자다(링크가 잘려도 화면은 서야 한다). */
       function text(v) {
@@ -203,6 +203,8 @@
         pic.alt = "+" + lv + " " + BRAG.name;
         if (BRAG.skin) pic.classList.add("skin");
         const art = document.getElementById("art");
+        /* 각도는 무기마다 다르다(방패 30° — 앱의 `WeaponRow.tilt`). 옛 빌드 값엔 없어서 45가 기본이다. */
+        art.style.transform = "rotate(" + (BRAG.tilt || 45) + "deg)";
         if (broken) {
           art.classList.add("broken");
           pic.classList.add("top");
